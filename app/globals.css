@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@theme {
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: scale(1.05);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/*
+ * Spot On is a single, deliberate dark theme: deep pine canvas, warm ivory
+ * type and one maize-gold "spot" colour used for prices, rules and the
+ * active meal.
+ */
+:root {
+  color-scheme: dark;
+  --background: #0b120f;
+  --foreground: #f4f0e4;
+  --card: #131e19;
+  --card-foreground: #f4f0e4;
+  --popover: #131e19;
+  --popover-foreground: #f4f0e4;
+  --primary: #f6b73c;
+  --primary-foreground: #1a1403;
+  --secondary: #1a2a23;
+  --secondary-foreground: #f4f0e4;
+  --muted: #1a2a23;
+  --muted-foreground: #a3b2a8;
+  --accent: #1f3a2e;
+  --accent-foreground: #f4f0e4;
+  --destructive: oklch(0.64 0.2 25);
+  --border: oklch(0.95 0.03 100 / 14%);
+  --input: oklch(0.95 0.03 100 / 18%);
+  --ring: #f6b73c;
+  --radius: 0.75rem;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+/*
+ * "Print table card" flips the palette to ink on paper and prints only the QR
+ * card, which is the single element without print:hidden.
+ */
+@media print {
+  :root {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #0b120f;
+    --card: #f4f0e4;
+    --card-foreground: #0b120f;
+    --popover: #f4f0e4;
+    --popover-foreground: #0b120f;
+    --primary: #0b120f;
+    --primary-foreground: #f4f0e4;
+    --secondary: #f4f0e4;
+    --secondary-foreground: #0b120f;
+    --muted: #ece7d8;
+    --muted-foreground: #3f4f46;
+    --border: rgb(11 18 15 / 24%);
+  }
+
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
