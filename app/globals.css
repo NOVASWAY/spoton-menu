@@ -130,45 +130,5 @@
   input:focus-visible {
     outline: none;
   }
-
-  html:has(dialog[open]) {
-    overflow: hidden;
-  }
 }
 
-/*
- * "Print table card" flips the palette to ink on paper and prints only the QR
- * card, which is the single element without print:hidden.
- */
-@media print {
-  :root {
-    color-scheme: light;
-    --background: #ffffff;
-    --foreground: #0b120f;
-    --card: #f4f0e4;
-    --card-foreground: #0b120f;
-    --popover: #f4f0e4;
-    --popover-foreground: #0b120f;
-    --primary: #0b120f;
-    --primary-foreground: #f4f0e4;
-    --secondary: #f4f0e4;
-    --secondary-foreground: #0b120f;
-    --muted: #ece7d8;
-    --muted-foreground: #3f4f46;
-    --border: rgb(11 18 15 / 24%);
-  }
-
-  @page {
-    margin: 16mm;
-  }
-
-  html,
-  body {
-    background: #ffffff !important;
-  }
-
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-}

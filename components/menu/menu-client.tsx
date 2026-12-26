@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { Brand } from './brand'
 import { MenuHero } from './menu-hero'
-import { MenuPrintCard, MenuQrCard, MenuQrDialog } from './menu-qr'
 import { MenuSection } from './menu-section'
 import { categories, categoryByKey, countItems, filterMenu, type CategoryKey } from '@/lib/menu'
 import { greetingFor, nairobiTime, type NairobiTime } from '@/lib/nairobi'
@@ -57,23 +56,20 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
 
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/80 print:hidden">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/80">
         <div className="mx-auto w-full max-w-3xl px-4 pb-2.5 pt-3 sm:px-6">
           <div className="flex items-center justify-between gap-3">
             <a href="#top" aria-label="Spot On, back to top">
               <Brand />
             </a>
-            <div className="flex items-center gap-2.5">
-              <p
-                className="flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-muted-foreground sm:text-xs"
-                title="Current time in Nairobi"
-              >
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
-                Nairobi{' '}
-                <span className="text-foreground/80 tabular-nums">{time.label}</span>
-              </p>
-              <MenuQrDialog />
-            </div>
+            <p
+              className="flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-muted-foreground sm:text-xs"
+              title="Current time in Nairobi"
+            >
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
+              Nairobi{' '}
+              <span className="text-foreground/80 tabular-nums">{time.label}</span>
+            </p>
           </div>
 
           <div className="relative mt-2.5">
@@ -156,7 +152,7 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
         </div>
       </header>
 
-      <main id="top" className="mx-auto w-full max-w-3xl px-4 sm:px-6 print:hidden">
+      <main id="top" className="mx-auto w-full max-w-3xl px-4 sm:px-6">
         <p aria-live="polite" className="sr-only">
           {searching ? `${total} ${total === 1 ? 'result' : 'results'} for ${query.trim()}` : ''}
         </p>
@@ -222,8 +218,7 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
         )}
 
         <footer className="mt-16 border-t border-border pb-10 pt-8">
-          <MenuQrCard />
-          <div className="mt-8 text-center">
+          <div className="text-center">
             <Brand className="justify-center" />
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Prices in KSh. Ask your waiter about today&apos;s specials.
@@ -232,7 +227,6 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
           </div>
         </footer>
       </main>
-      <MenuPrintCard />
     </div>
   )
 }
