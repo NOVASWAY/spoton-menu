@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { Highlight } from './highlight'
+import { blurFor } from '@/lib/image-blur'
 import { categoryByKey, type Dish, type Plate, type VisibleSection } from '@/lib/menu'
 import { cn } from '@/lib/utils'
 
@@ -87,7 +88,12 @@ export function MenuSection({ visible, query, showCategoryLabel }: MenuSectionPr
             src={section.image.src}
             alt={section.image.alt}
             fill
-            sizes="(min-width: 768px) 720px, 100vw"
+            loading="lazy"
+            decoding="async"
+            quality={70}
+            placeholder="blur"
+            blurDataURL={blurFor(section.image.src)}
+            sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
             className="object-cover"
           />
         </div>

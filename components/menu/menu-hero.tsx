@@ -1,13 +1,20 @@
+'use client'
+
 import Image from 'next/image'
+import { blurFor } from '@/lib/image-blur'
 import type { Category } from '@/lib/menu'
+import { greetingFor, type NairobiTime } from '@/lib/nairobi'
+import { useNairobiClock } from './nairobi-clock'
 
 type MenuHeroProps = {
   category: Category
-  eyebrow: string
+  initialTime: NairobiTime
 }
 
-export function MenuHero({ category, eyebrow }: MenuHeroProps) {
+export function MenuHero({ category, initialTime }: MenuHeroProps) {
   const { hero } = category
+  const time = useNairobiClock(initialTime)
+  const eyebrow = `${greetingFor(time.hour)} · ${time.label} in Nairobi`
 
   return (
     <section aria-labelledby="menu-hero-title" className="overflow-hidden rounded-3xl bg-card">
@@ -16,9 +23,13 @@ export function MenuHero({ category, eyebrow }: MenuHeroProps) {
           src={hero.image}
           alt={hero.alt}
           fill
-          priority
-          sizes="(min-width: 768px) 720px, 100vw"
-          className="object-cover motion-safe:animate-hero"
+          preload
+          fetchPriority="high"
+          quality={70}
+          placeholder="blur"
+          blurDataURL={blurFor(hero.image)}
+          sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+          className="object-cover"
         />
         <div
           aria-hidden="true"

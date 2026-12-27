@@ -1,37 +1,23 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { Brand } from './brand'
 import { MenuHero } from './menu-hero'
 import { MenuSection } from './menu-section'
+import { NairobiClock } from './nairobi-clock'
 import { categories, categoryByKey, countItems, filterMenu, type CategoryKey } from '@/lib/menu'
-import { greetingFor, nairobiTime, type NairobiTime } from '@/lib/nairobi'
-import { cn } from '@/lib/utils'
+import type { NairobiTime } from '@/lib/nairobi'
 
 type MenuClientProps = {
   initialCategory: CategoryKey
   initialTime: NairobiTime
 }
 
-function useNairobiClock(initial: NairobiTime) {
-  const [time, setTime] = useState(initial)
-
-  useEffect(() => {
-    const tick = () => setTime(nairobiTime())
-    tick()
-    const id = window.setInterval(tick, 15_000)
-    return () => window.clearInterval(id)
-  }, [])
-
-  return time
-}
-
 export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
   const [active, setActive] = useState<CategoryKey>(initialCategory)
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
-  const time = useNairobiClock(initialTime)
 
   const searching = query.trim().length > 0
   const visibleSections = useMemo(
@@ -40,7 +26,6 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
   )
   const total = useMemo(() => countItems(visibleSections), [visibleSections])
   const activeCategory = categoryByKey[active]
-  const eyebrow = `${greetingFor(time.hour)} · ${time.label} in Nairobi`
 
   function selectCategory(key: CategoryKey) {
     setActive(key)
@@ -62,14 +47,7 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
             <a href="#top" aria-label="Spot On, back to top">
               <Brand />
             </a>
-            <p
-              className="flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-muted-foreground sm:text-xs"
-              title="Current time in Nairobi"
-            >
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
-              Nairobi{' '}
-              <span className="text-foreground/80 tabular-nums">{time.label}</span>
-            </p>
+            <NairobiClock initial={initialTime} />
           </div>
 
           <div className="relative mt-2.5">
@@ -174,7 +152,7 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
         ) : (
           <>
             <div className="mt-4 sm:mt-5">
-              <MenuHero key={active} category={activeCategory} eyebrow={eyebrow} />
+              <MenuHero key={active} category={activeCategory} initialTime={initialTime} />
             </div>
             <div className="mt-5 flex items-baseline justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               <p>Prices in KSh.</p>
