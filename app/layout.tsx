@@ -1,6 +1,6 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google'
+import { DeferredAnalytics } from '@/components/deferred-analytics'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({
@@ -41,7 +41,7 @@ export default function RootLayout({
     >
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.VERCEL && <DeferredAnalytics />}
       </body>
     </html>
   )
