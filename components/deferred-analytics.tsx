@@ -1,28 +1,36 @@
 'use client'
 
-import dynamic from 'next/dynamic'
-import { useEffect, useState } from 'react'
-
-const Analytics = dynamic(
-  () => import('@vercel/analytics/next').then((mod) => mod.Analytics),
-  { ssr: false },
-)
+import { useEffect } from 'react'
 
 /**
  * Vercel Web Analytics is non-essential, so keep it out of the initial bundle
  * and only fetch it once the browser is idle.
  */
 export function DeferredAnalytics() {
-  const [enabled, setEnabled] = useState(false)
-
   useEffect(() => {
-    if (typeof window.requestIdleCallback === 'function') {
-      const id = window.requestIdleCallback(() => setEnabled(true), { timeout: 3000 })
-      return () => window.cancelIdleCallback(id)
+    let cancelled = false
+
+    const load = () => {
+      if (cancelled) return
+      import('@vercel/analytics').then(({ inject }) => {
+        if (!cancelled) inject({ framework: 'next' })
+      })
     }
-    const id = window.setTimeout(() => setEnabled(true), 1500)
-    return () => window.clearTimeout(id)
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(load, { timeout: 3000 })
+      return () => {
+        cancelled = true
+        window.cancelIdleCallback(id)
+      }
+    }
+
+    const id = window.setTimeout(load, 1500)
+    return () => {
+      cancelled = true
+      window.clearTimeout(id)
+    }
   }, [])
 
-  return enabled ? <Analytics /> : null
+  return null
 }
