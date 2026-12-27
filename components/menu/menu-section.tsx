@@ -87,14 +87,15 @@ export function MenuSection({ visible, query, showCategoryLabel }: MenuSectionPr
           <Image
             src={section.image.src}
             alt={section.image.alt}
-            fill
+            width={1344}
+            height={756}
             loading="lazy"
             decoding="async"
             quality={70}
             placeholder="blur"
             blurDataURL={blurFor(section.image.src)}
             sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-            className="object-cover"
+            className="h-full w-full object-cover"
           />
         </div>
       ) : null}

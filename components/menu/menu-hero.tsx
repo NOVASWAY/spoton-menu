@@ -22,14 +22,15 @@ export function MenuHero({ category, initialTime }: MenuHeroProps) {
         <Image
           src={hero.image}
           alt={hero.alt}
-          fill
+          width={1344}
+          height={756}
           preload
           fetchPriority="high"
           quality={70}
           placeholder="blur"
           blurDataURL={blurFor(hero.image)}
           sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-          className="object-cover"
+          className="h-full w-full object-cover"
         />
         <div
           aria-hidden="true"
