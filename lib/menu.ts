@@ -382,8 +382,8 @@ export const sections: Section[] = [
     title: 'Cold drinks',
     category: 'd',
     image: {
-      src: '/images/menu/cold-drinks-sodas.webp',
-      alt: 'Five ice-cold soda bottles in a bucket of ice beside two glasses of iced soda',
+      src: '/images/menu/cold-drinks-branded.webp',
+      alt: 'Ice-cold Coca-Cola, Fanta, Sprite, Stoney and Krest soda bottles in a bucket of ice beside two glasses of iced soda',
     },
     dishes: [
       { name: 'Soda', price: '100' },
