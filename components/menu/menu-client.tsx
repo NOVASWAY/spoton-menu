@@ -78,7 +78,7 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
               placeholder="Search food or drink, e.g. pilau"
               autoComplete="off"
               enterKeyHint="search"
-              className="h-11 w-full rounded-xl border border-border bg-card pl-10 pr-11 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-primary focus:ring-2 focus:ring-primary/30 [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-11 w-full rounded-xl border border-border bg-card pl-10 pr-11 text-[15px] text-foreground outline-none transition-[border-color,box-shadow] duration-300 ease-out placeholder:text-muted-foreground/80 focus:border-primary focus:ring-2 focus:ring-primary/30 [&::-webkit-search-cancel-button]:appearance-none"
             />
             {query ? (
               <button
@@ -103,7 +103,7 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
                 type="button"
                 aria-pressed={!searching && active === category.key}
                 onClick={() => selectCategory(category.key)}
-                className="h-9 shrink-0 whitespace-nowrap rounded-full border border-border px-3.5 text-[13px] font-semibold text-foreground/85 transition-colors hover:bg-card aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                className="h-9 shrink-0 whitespace-nowrap rounded-full border border-border px-3.5 text-[13px] font-semibold text-foreground/85 transition-[background-color,border-color,color,transform] duration-300 ease-out hover:bg-card active:scale-[0.97] aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
               >
                 <span className="sm:hidden">{category.shortTab}</span>
                 <span className="hidden sm:inline">{category.tab}</span>
@@ -152,7 +152,7 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
         ) : (
           <>
             <div className="mt-4 sm:mt-5">
-              <MenuHero key={active} category={activeCategory} initialTime={initialTime} />
+              <MenuHero category={activeCategory} initialTime={initialTime} />
             </div>
             <div className="mt-5 flex items-baseline justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               <p>Prices in KSh.</p>
@@ -164,16 +164,14 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
         )}
 
         {visibleSections.length ? (
-          <div
-            key={searching ? 'search' : active}
-            className="mt-8 space-y-12 motion-safe:animate-rise"
-          >
-            {visibleSections.map((visible) => (
+          <div key={searching ? 'search' : active} className="mt-8 space-y-12">
+            {visibleSections.map((visible, index) => (
               <MenuSection
                 key={visible.section.id}
                 visible={visible}
                 query={query}
                 showCategoryLabel={searching}
+                index={index}
               />
             ))}
           </div>
