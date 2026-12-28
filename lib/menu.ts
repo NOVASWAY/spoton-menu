@@ -418,8 +418,8 @@ export const sections: Section[] = [
     },
     dishes: [
       { name: 'Yoghurt', price: '150', desc: 'Natural, strawberry or vanilla' },
-      { name: 'Milkshake', price: '200' },
-      { name: 'Ice cream', price: '150' },
+      { name: 'Milkshake', price: '300' },
+      { name: 'Ice cream', price: '250' },
       { name: 'Fruit platter', price: '200' },
     ],
   },
