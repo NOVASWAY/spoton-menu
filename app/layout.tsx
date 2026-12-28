@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google'
+import { Fredoka, Instrument_Sans } from 'next/font/google'
 import { DeferredAnalytics } from '@/components/deferred-analytics'
 import './globals.css'
 
-const bricolage = Bricolage_Grotesque({
+const fredoka = Fredoka({
   subsets: ['latin'],
-  axes: ['opsz'],
-  variable: '--font-bricolage',
+  variable: '--font-fredoka',
   display: 'swap',
 })
 
@@ -17,15 +16,15 @@ const instrument = Instrument_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Spot On — Menu',
+  title: 'SpotOn Dishes — Menu',
   description:
-    "Spot On's full menu: breakfast, lunch and dinner, snacks and drinks, with prices in Kenyan shillings. Search for a dish, jump to a section, and see what's cooking in Nairobi right now.",
+    "SpotOn Dishes' full menu: breakfast, lunch and dinner, snacks and drinks, with prices in Kenyan shillings. Search for a dish, jump to a section, and see what's cooking in Nairobi right now.",
   generator: 'v0.app',
 }
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#0b120f',
+  themeColor: '#0b0a08',
   viewportFit: 'cover',
 }
 
@@ -37,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${instrument.variable} bg-background`}
+      className={`${fredoka.variable} ${instrument.variable} bg-background`}
     >
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
         {children}

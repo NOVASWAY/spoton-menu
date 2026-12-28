@@ -4,7 +4,7 @@
 
 @theme inline {
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), ui-sans-serif, system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -23,6 +23,7 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-spot: var(--spot);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,30 +49,31 @@
 }
 
 /*
- * Spot On is a single, deliberate dark theme: deep pine canvas, warm ivory
- * type and one maize-gold "spot" colour used for prices, rules and the
- * active meal.
+ * The palette is lifted straight from the SpotOn Dishes logo: black canvas,
+ * cream wordmark, the sage green of "Dishes" as the primary accent, and a
+ * sparkle of warm gold for eyebrow labels and rules.
  */
 :root {
   color-scheme: dark;
-  --background: #0b120f;
-  --foreground: #f4f0e4;
-  --card: #131e19;
-  --card-foreground: #f4f0e4;
-  --popover: #131e19;
-  --popover-foreground: #f4f0e4;
-  --primary: #f6b73c;
-  --primary-foreground: #1a1403;
-  --secondary: #1a2a23;
-  --secondary-foreground: #f4f0e4;
-  --muted: #1a2a23;
-  --muted-foreground: #a3b2a8;
-  --accent: #1f3a2e;
-  --accent-foreground: #f4f0e4;
+  --background: #0b0a08;
+  --foreground: #f6f2e7;
+  --card: #16140f;
+  --card-foreground: #f6f2e7;
+  --popover: #16140f;
+  --popover-foreground: #f6f2e7;
+  --primary: #9cc17b;
+  --primary-foreground: #10160a;
+  --secondary: #201d17;
+  --secondary-foreground: #f6f2e7;
+  --muted: #201d17;
+  --muted-foreground: #b6ad9b;
+  --accent: #2a2519;
+  --accent-foreground: #f6f2e7;
+  --spot: #e0b45c;
   --destructive: oklch(0.64 0.2 25);
   --border: oklch(0.95 0.03 100 / 14%);
   --input: oklch(0.95 0.03 100 / 18%);
-  --ring: #f6b73c;
+  --ring: #9cc17b;
   --radius: 0.75rem;
 }
 

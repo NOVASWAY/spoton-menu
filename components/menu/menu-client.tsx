@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
-import { Brand } from './brand'
+import { Brand, BrandLockup } from './brand'
 import { MenuHero } from './menu-hero'
 import { MenuSection } from './menu-section'
 import { NairobiClock } from './nairobi-clock'
@@ -44,7 +44,7 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
       <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/80">
         <div className="mx-auto w-full max-w-3xl px-4 pb-2.5 pt-3 sm:px-6">
           <div className="flex items-center justify-between gap-3">
-            <a href="#top" aria-label="Spot On, back to top">
+            <a href="#top" aria-label="SpotOn Dishes, back to top">
               <Brand />
             </a>
             <NairobiClock initial={initialTime} />
@@ -139,8 +139,8 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
           <div className="pt-6">
             <div className="flex items-end justify-between gap-3 border-b border-border pb-3">
               <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">Search</p>
-                <h1 className="mt-1 font-display text-2xl font-extrabold leading-tight tracking-tight text-balance sm:text-3xl">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-spot">Search</p>
+                <h1 className="mt-1 font-display text-2xl font-bold leading-tight tracking-tight text-balance sm:text-3xl">
                   Results for <span className="text-primary">“{query.trim()}”</span>
                 </h1>
               </div>
@@ -179,7 +179,7 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
           </div>
         ) : (
           <div className="mt-10 rounded-2xl border border-dashed border-border px-6 py-12 text-center">
-            <p className="font-display text-xl font-extrabold tracking-tight text-balance">
+            <p className="font-display text-xl font-bold tracking-tight text-balance">
               Nothing matches “{query.trim()}”
             </p>
             <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground text-pretty">
@@ -196,12 +196,12 @@ export function MenuClient({ initialCategory, initialTime }: MenuClientProps) {
         )}
 
         <footer className="mt-16 border-t border-border pb-10 pt-8">
-          <div className="text-center">
-            <Brand className="justify-center" />
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          <div className="flex flex-col items-center text-center">
+            <BrandLockup />
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Prices in KSh. Ask your waiter about today&apos;s specials.
             </p>
-            <p className="mt-1 text-xs text-muted-foreground/70">Spot On · Nairobi</p>
+            <p className="mt-1 text-xs text-muted-foreground/70">SpotOn Dishes · Nairobi</p>
           </div>
         </footer>
       </main>

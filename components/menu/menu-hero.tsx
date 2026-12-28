@@ -37,10 +37,10 @@ export function MenuHero({ category, initialTime }: MenuHeroProps) {
           className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/0"
         />
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">{eyebrow}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-spot">{eyebrow}</p>
           <h1
             id="menu-hero-title"
-            className="mt-1.5 font-display text-[34px] font-extrabold leading-[0.95] tracking-tight text-balance sm:text-[44px]"
+            className="mt-1.5 font-display text-[34px] font-bold leading-[0.95] tracking-tight text-balance sm:text-[44px]"
           >
             {hero.title}
           </h1>

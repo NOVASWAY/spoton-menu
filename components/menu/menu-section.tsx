@@ -103,15 +103,15 @@ export function MenuSection({ visible, query, showCategoryLabel }: MenuSectionPr
       <div className="flex items-end justify-between gap-3 border-b border-border pb-2.5">
         <div className="min-w-0">
           {showCategoryLabel ? (
-            <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+            <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-spot">
               {category.tab}
             </p>
           ) : null}
           <h2
             id={headingId}
-            className="flex items-center gap-2.5 font-display text-[26px] font-extrabold leading-none tracking-tight text-balance sm:text-[28px]"
+            className="flex items-center gap-2.5 font-display text-[26px] font-bold leading-none tracking-tight text-balance sm:text-[28px]"
           >
-            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-primary" />
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-spot" />
             <span>
               <Highlight text={section.title} query={query} />
             </span>
