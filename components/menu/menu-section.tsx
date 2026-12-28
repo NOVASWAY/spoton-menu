@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 function DishRow({ dish, query }: { dish: Dish; query: string }) {
   return (
-    <li className="py-3.5">
+    <li className="-mx-3 rounded-xl px-3 py-3.5 transition-colors duration-300 ease-out hover:bg-card/70">
       <div className="flex items-baseline gap-2.5">
         <span className="text-[15.5px] font-medium leading-snug text-foreground">
           <Highlight text={dish.name} query={query} />
@@ -36,7 +36,7 @@ function PlateCard({ plate, query }: { plate: Plate; query: string }) {
   ]
 
   return (
-    <li className="rounded-2xl border border-border bg-card p-4">
+    <li className="rounded-2xl border border-border bg-card p-4 transition-colors duration-300 ease-out hover:border-primary/40">
       <h3 className="text-base font-semibold leading-snug text-foreground">
         <Highlight text={plate.name} query={query} />
       </h3>
@@ -67,9 +67,11 @@ type MenuSectionProps = {
   query: string
   /** Shown above the heading when searching, so results say where they come from. */
   showCategoryLabel: boolean
+  /** Position in the list, used to stagger the entrance animation. */
+  index: number
 }
 
-export function MenuSection({ visible, query, showCategoryLabel }: MenuSectionProps) {
+export function MenuSection({ visible, query, showCategoryLabel, index }: MenuSectionProps) {
   const { section, dishes, plates } = visible
   const total = dishes.length + plates.length
   const category = categoryByKey[section.category]
@@ -80,25 +82,24 @@ export function MenuSection({ visible, query, showCategoryLabel }: MenuSectionPr
       id={section.id}
       tabIndex={-1}
       aria-labelledby={headingId}
-      className="scroll-mt-[13rem] outline-none"
+      style={{ animationDelay: `${Math.min(index, 5) * 70}ms` }}
+      className="scroll-mt-[13rem] outline-none motion-safe:animate-rise"
     >
-      {section.image ? (
-        <div className="relative mb-5 aspect-[2/1] overflow-hidden rounded-2xl bg-card sm:aspect-[2.6/1]">
-          <Image
-            src={section.image.src}
-            alt={section.image.alt}
-            width={1344}
-            height={756}
-            loading="lazy"
-            decoding="async"
-            quality={70}
-            placeholder="blur"
-            blurDataURL={blurFor(section.image.src)}
-            sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-            className="h-full w-full object-cover"
-          />
-        </div>
-      ) : null}
+      <div className="relative mb-5 aspect-[2/1] overflow-hidden rounded-2xl bg-card sm:aspect-[2.6/1]">
+        <Image
+          src={section.image.src}
+          alt={section.image.alt}
+          width={1344}
+          height={756}
+          loading="lazy"
+          decoding="async"
+          quality={70}
+          placeholder="blur"
+          blurDataURL={blurFor(section.image.src)}
+          sizes="(min-width: 768px) 720px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+          className="h-full w-full object-cover motion-safe:animate-photo-in"
+        />
+      </div>
 
       <div className="flex items-end justify-between gap-3 border-b border-border pb-2.5">
         <div className="min-w-0">

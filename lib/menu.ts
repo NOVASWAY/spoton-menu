@@ -25,7 +25,7 @@ export type Section = {
   id: string
   title: string
   category: CategoryKey
-  image?: SectionImage
+  image: SectionImage
   dishes?: Dish[]
   plates?: Plate[]
 }
@@ -102,6 +102,10 @@ export const sections: Section[] = [
     id: 'hot-beverages',
     title: 'Hot beverages',
     category: 'b',
+    image: {
+      src: '/images/menu/hot-beverages.webp',
+      alt: 'A steaming mug of milky spiced chai on a wooden table with honey, ginger, cardamom pods and mint',
+    },
     dishes: [
       { name: 'African tea', price: '50' },
       { name: 'Black tea', price: '50' },
@@ -117,6 +121,10 @@ export const sections: Section[] = [
     id: 'coffee-and-dairy',
     title: 'Coffee and dairy',
     category: 'b',
+    image: {
+      src: '/images/menu/coffee-and-dairy.webp',
+      alt: 'A cappuccino with leaf latte art beside a tall glass of cold maziwa mala on slate',
+    },
     dishes: [
       { name: 'Black coffee', price: '100' },
       { name: 'White coffee', price: '150 / 200' },
@@ -148,6 +156,10 @@ export const sections: Section[] = [
     id: 'eggs',
     title: 'Eggs',
     category: 'b',
+    image: {
+      src: '/images/menu/eggs.webp',
+      alt: 'A golden folded omelette with two sunny-side-up fried eggs, fries and kachumbari on a dark plate',
+    },
     dishes: [
       { name: 'Boiled eggs', price: '100' },
       { name: 'Fried eggs', price: '100' },
@@ -183,6 +195,10 @@ export const sections: Section[] = [
     id: 'chicken-and-gizzard',
     title: 'Chicken and gizzard',
     category: 'm',
+    image: {
+      src: '/images/menu/chicken-and-gizzard.webp',
+      alt: 'A bowl of kienyeji chicken stew beside a plate of ugali and greens on a wooden table',
+    },
     plates: [
       { name: 'Chicken', plain: '350', withSide: '400', side: 'rice, chapati, ugali or fries' },
       { name: 'Pure Kienyeji chicken', plain: '450', withSide: '500', friesPilau: '550', side: DEFAULT_SIDE },
@@ -210,6 +226,10 @@ export const sections: Section[] = [
     id: 'more-meat-and-fish',
     title: 'More meat and fish',
     category: 'm',
+    image: {
+      src: '/images/menu/more-meat-and-fish.webp',
+      alt: 'A slate platter of fried chicken wings, fish fingers and fries with dipping sauces and lime',
+    },
     dishes: [
       { name: 'Fried tilapia', price: '650', desc: 'With rice, chapati, ugali, fries or mukimo' },
       { name: 'Fish fillet', price: '550' },
@@ -228,6 +248,10 @@ export const sections: Section[] = [
     id: 'vegetables-with',
     title: 'Vegetables with',
     category: 'm',
+    image: {
+      src: '/images/menu/vegetables-with.webp',
+      alt: 'A bowl of sautéed vegetables with pilau rice and folded chapatis on a wooden table',
+    },
     dishes: [
       { name: 'Rice', price: '250' },
       { name: 'Chapati', price: '200' },
@@ -241,6 +265,10 @@ export const sections: Section[] = [
     id: 'minji-with',
     title: 'Minji with',
     category: 'm',
+    image: {
+      src: '/images/menu/minji-with.webp',
+      alt: 'A bowl of green peas curry beside soft chapatis and a bowl of rice',
+    },
     dishes: [
       { name: 'Chapati or rice', price: '300' },
       { name: 'Pilau', price: '350' },
@@ -252,6 +280,10 @@ export const sections: Section[] = [
     id: 'njahi-with',
     title: 'Njahi with',
     category: 'm',
+    image: {
+      src: '/images/menu/njahi-with.webp',
+      alt: 'A bowl of black beans stew with a plate of rice and chapati',
+    },
     dishes: [
       { name: 'Chapati or rice', price: '250' },
       { name: 'Pilau', price: '300' },
@@ -299,6 +331,10 @@ export const sections: Section[] = [
     id: 'sides',
     title: 'Sides',
     category: 's',
+    image: {
+      src: '/images/menu/sides.webp',
+      alt: 'A slate platter of samosas, spring rolls, kebab skewers, sausages and kachumbari with chili sauce',
+    },
     dishes: [
       { name: 'Samosa', price: '50' },
       { name: 'Smokie', price: '60' },
@@ -327,6 +363,10 @@ export const sections: Section[] = [
     id: 'nduma-cassava-and-plantain',
     title: 'Nduma, cassava and plantain',
     category: 's',
+    image: {
+      src: '/images/menu/nduma-cassava-and-plantain.webp',
+      alt: 'A slate platter of fried nduma, cassava, sweet potato and plantain with red chili dip',
+    },
     dishes: [
       { name: 'Plantain', price: '100' },
       { name: 'Boiled nduma', price: '150' },
@@ -341,6 +381,10 @@ export const sections: Section[] = [
     id: 'cold-drinks',
     title: 'Cold drinks',
     category: 'd',
+    image: {
+      src: '/images/menu/cold-drinks.webp',
+      alt: 'Two cold soda bottles beside a tall glass of iced lemon water with lemon slices',
+    },
     dishes: [
       { name: 'Soda', price: '100' },
       { name: 'Water', price: '50' },
@@ -368,6 +412,10 @@ export const sections: Section[] = [
     id: 'dairy-and-dessert',
     title: 'Dairy and dessert',
     category: 'd',
+    image: {
+      src: '/images/menu/dairy-and-dessert.webp',
+      alt: 'A strawberry milkshake topped with cream beside ice cream and a board of fresh fruit',
+    },
     dishes: [
       { name: 'Yoghurt', price: '150', desc: 'Natural, strawberry or vanilla' },
       { name: 'Milkshake', price: '200' },
