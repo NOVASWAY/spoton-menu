@@ -386,7 +386,12 @@ export const sections: Section[] = [
       alt: 'Two cold soda bottles beside a tall glass of iced lemon water with lemon slices',
     },
     dishes: [
-      { name: 'Soda', price: '100' },
+      { name: 'Coca-Cola', price: '100' },
+      { name: 'Fanta Orange', price: '100' },
+      { name: 'Fanta Passion', price: '100' },
+      { name: 'Sprite', price: '100' },
+      { name: 'Stoney Tangawizi', price: '100' },
+      { name: 'Krest Bitter Lemon', price: '100' },
       { name: 'Water', price: '50' },
       { name: 'Lemon water', price: '50' },
     ],
